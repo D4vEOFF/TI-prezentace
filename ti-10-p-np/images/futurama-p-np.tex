@@ -1,0 +1,41 @@
+% Záběr z dílu Put Your Head on My Shoulders (Futurama, 2000). Krabice P a NP
+% v regálu jsou orámované a doplněné bublinou v barvách stylu formulacallout
+% z assets/macros.tex. Rámeček i bublina se objeví na druhém snímku spolu
+% s první odrážkou.
+%
+% Styl bubliny je formulacallout bez jeho posunu xshift=9mm (posuny se v TikZu
+% sčítají a záporný posun v těle dokumentu kvůli babelu nefunguje).
+%
+% Uvnitř scope jsou souřadnice relativní k obrázku: (0,0) je jeho levý dolní
+% roh a (1,1) pravý horní. Bublina leží vlevo mimo obrázek; neviditelný bod
+% vpravo ji zrcadlí, aby zůstal obrázek na snímku vystředěný.
+\begin{tikzpicture}[
+    bublina/.style={
+        rectangle callout,
+        rounded corners=4pt,
+        line width=0.4pt,
+        inner xsep=5pt,
+        inner ysep=4pt,
+        callout pointer width=2.5mm,
+        align=center,
+        text=black,
+        fill=calloutredbg,
+        draw=calloutredfg
+    }
+]
+    \node[anchor=south west, inner sep=0pt] (zaber) at (0,0)
+        {\includegraphics[height=4.6cm]{images/futurama-p-np.png}};
+
+    \begin{scope}[x={(zaber.south east)}, y={(zaber.north west)}]
+        % Krabice P a NP (v obrázku 710 x 540 px zhruba x 140–260, y 365–482)
+        \draw[visible on=<2->, draw=calloutredfg, line width=1.2pt, rounded corners=3pt]
+            (0.19,0.10) rectangle (0.375,0.335);
+
+        \node[visible on=<2->, bublina, anchor=east, minimum width=24mm,
+              callout absolute pointer={(0.19,0.22)}]
+            at (-0.04,0.22) {Krabice\\$\classP$ a~$\classNP$};
+
+        % Zrcadlový protějšek bubliny vpravo
+        \path (1.04,0.22) ++(24mm,0);
+    \end{scope}
+\end{tikzpicture}
