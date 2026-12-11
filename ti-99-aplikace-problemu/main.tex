@@ -140,11 +140,11 @@
     \begin{frame}{Algoritmus pro rozvrhování}
         \visible<2->{Rozvrhování lze oproti nezávislé množině řešit \textbf{polynomiálním algoritmem}.}
         \begin{enumerate}
-            \visible<2->{\item Seřadíme intervaly $I_j=(a_j,b_j)$ podle hodnot $a_j$ vzestupně:
-            \[a_1\leqslant a_2\leqslant\dots\leqslant a_n.\]}
-            \visible<3->{\item Udržujeme si počet nekolidujících aktivit $c$, který inicializujeme na nulu, tj. $c\gets 0$, a~také poslední největší koncovou hodnotu intervalu $b_j$, kterou inicializujeme na $\ell\gets -\infty$.}
+            \visible<2->{\item Seřadíme intervaly $I_j=(a_j,b_j)$ podle \textbf{konců} $b_j$ vzestupně:
+            \[b_1\leqslant b_2\leqslant\dots\leqslant b_n.\]}
+            \visible<3->{\item Udržujeme si počet nekolidujících aktivit $c$, který inicializujeme na nulu, tj. $c\gets 0$, a~také konec $\ell$ naposledy vybraného intervalu, který inicializujeme na $\ell\gets -\infty$.}
             \visible<4->{\item Vezmeme následující interval $I=(a,b)$ v~seřazeném seznamu z~kroku 1. Pokud $a\geqslant\ell$, pak jsme našli nový nekolidující interval (aktivitu) a~zvýšíme počítadlo $c$ a~$\ell\gets b$.}
-            \visible<5->{\item Vracíme se ke kroku 3 a~postup opakujeme.}
+            \visible<5->{\item Vracíme se ke kroku 4, dokud v~seznamu zbývají intervaly.}
             \visible<6->{\item Určíme, zdali platí $c\geqslant k$ a~končíme.}
         \end{enumerate}
     \end{frame}
@@ -155,9 +155,9 @@
                 \begin{algorithm}[H]
                     \caption{\textsc{Rozvrhování}}
                     \KwIn{Systém otevřených intervalů $\mathcal{I}=\set{I_1,\dots,I_n}$ a~číslo $k\in\N$}
-                    Seřadíme intervaly v~$\mathcal{I}$ podle $a_j$\;
+                    Seřadíme intervaly v~$\mathcal{I}$ podle $b_j$ vzestupně\;
                     $c\gets 0,\ \ell\gets -\infty$\;
-                    \ForEach{\textup{interval $I=(a,b)\in\mathcal{I}$}}{
+                    \ForEach{\textup{interval $I=(a,b)\in\mathcal{I}$ v~seřazeném pořadí}}{
                         \If{$a\geqslant\ell$}{
                             $c\gets c+1$\;
                             $\ell\gets b$\;
